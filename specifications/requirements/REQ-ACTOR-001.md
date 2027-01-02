@@ -121,7 +121,9 @@ open_decisions: []
 
 Maintainers can tell who acted directly in GitHub, including on actions without a message.
 
-[Decision #10](https://github.com/efuquen/agent-orchestrator/issues/10) fixes the [identity model](../../docs/github-apps.md).
+## [Identity model](../../docs/github-apps.md) and [live profile](../../docs/github-apps.md#draft-live-profile)
 
-Use the [live profile](../../docs/github-apps.md#draft-live-profile). Issue #11 verifies
+[Decision #10](https://github.com/efuquen/agent-orchestrator/issues/10) fixes the identity model.
+
+Use the live profile. Issue #11 verifies
 role routing with a recording adapter. Issue #19 verifies attribution on GitHub.

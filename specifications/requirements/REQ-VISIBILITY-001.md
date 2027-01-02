@@ -47,4 +47,4 @@ Maintainers can find active work, follow a run and see who needs to intervene fr
 
 In a disposable repository add an issue to the milestone project and replay the same escalation twice.
 
-See the [PRD](../../PRD.md), [identity decision](https://github.com/efuquen/agent-orchestrator/issues/10) and [contract](../contracts/VISIBILITY-LIVE-001.yaml).
+## [PRD](../../docs/PRD.md) · [identity decision](https://github.com/efuquen/agent-orchestrator/issues/10) · [contract](../contracts/VISIBILITY-LIVE-001.yaml)

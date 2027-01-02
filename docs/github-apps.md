@@ -5,6 +5,9 @@ assigns GitHub identities by duty. Changing AI providers preserves the
 identity. The scheduler authenticates as an installation for each operation.
 The live adapter is planned in #11 and #12. Offline previews need no setup.
 
+See [ADR 0001](adr/0001-github-app-identities.md) for the rationale and
+[planned live operation](DESIGN.md#proposed-live-operation) for the trust boundary.
+
 ## Register and install
 
 1. Create a disposable repository under the account that will own both Apps.

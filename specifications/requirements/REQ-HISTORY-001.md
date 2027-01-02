@@ -47,4 +47,4 @@ Operators can trace an issue across runs or isolate one run and quantify its cos
 
 Replay two synthetic runs sharing issue 4, then append an event while following the log.
 
-See the [PRD](../../PRD.md), [identity decision](https://github.com/efuquen/agent-orchestrator/issues/10) and [contract](../contracts/HISTORY-LIVE-001.yaml).
+## [PRD](../../docs/PRD.md) · [identity decision](https://github.com/efuquen/agent-orchestrator/issues/10) · [contract](../contracts/HISTORY-LIVE-001.yaml)

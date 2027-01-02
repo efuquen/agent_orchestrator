@@ -1,9 +1,13 @@
 # agent-orchestrator
 
-A Rust scheduler for the GitHub milestone workflow in [PRD v1.3](PRD.md).
-M1.5 lets you rehearse a milestone locally with synthetic data and inspect
+A Rust scheduler for the GitHub milestone workflow in [PRD v1.3](docs/PRD.md).
+The offline CLI lets you rehearse a milestone locally with synthetic data and inspect
 exactly what each role would receive. No credentials or installed AI CLIs
 are required.
+
+See the [system design and diagrams](docs/DESIGN.md) for how the scheduler
+works and the [roadmap](ROADMAP.md) for planned live operation. The
+[traceability report](TRACEABILITY.md) links requirements to code and tests.
 
 ## Try it
 
@@ -34,8 +38,8 @@ This example means wait for work already in progress. Use `implementer` or
 
 ## Use dev-plugin
 
-With [dev-plugin](https://github.com/efuquen/dev-plugin) checked out at
-`../dev-plugin`, try the [development profile](dev.toml).
+The [development profile](dev.toml) expects [dev-plugin](https://github.com/efuquen/dev-plugin)
+0.2.0 at `../dev-plugin`. Use the [tested revision](CONTRIBUTING.md#local-setup).
 
 ```sh
 cargo run --locked -- --config dev.toml --simulate
@@ -69,36 +73,3 @@ cargo build --locked --release
 Edit [the Rust contracts](src/schemas.rs) and regenerate all three files in
 `schemas/` together. Tests detect stale schemas. The scheduler also checks
 that REVISE has blockers and APPROVE has none.
-
-## Implementation plan
-
-### M1 · Mocked scheduler
-
-[Policy::tick](src/state.rs) reads one snapshot and selects one action.
-Green approved PRs come first, followed by green review candidates,
-revision requests, and ready issues. Ties follow snapshot order.
-[Tests](tests/scheduler.rs) supply successive snapshots and inspect requested
-writes. Tokio's virtual clock covers idle polling, command retries, and quota
-pauses. The scheduler accepts an already calculated quota delay.
-Command failures default to three retries after 1, 2, and 4 seconds.
-
-### M2 · Connect adapters in a sandbox
-
-1. Add TOML configuration and a read-only `--dry-run` that reports the next
-   action for one milestone. Validate [two private GitHub Apps](docs/github-apps.md). Reject conflicting
-   labels and treat absent or pending required checks as ineligible for merge.
-2. Implement GitHub writes and worktrees. Claim issues before starting work,
-   reconcile interrupted claims on restart, and persist revision rounds in
-   GitHub. Recheck the reviewed head SHA before approval and merge.
-3. Bind Codex and agy to separate roles. Scope credentials per subprocess,
-   isolate writes, and test quota parsing, reset buffers, and fallback delays
-   against captured fixtures. Verify a quota pause preserves the existing claim.
-4. Add post-merge planning with replay protection and a two-ready-issue cap.
-   Exercise a complete issue, revision, independent approval, squash merge,
-   and planner pass in a sandbox repository.
-
-### M3 · Verify unattended operation
-
-Package the release binary with launchd and systemd examples. Run a multi-issue
-sandbox milestone with a quota pause and a restart. Verify that GitHub alone
-allows recovery without duplicate PRs, reviews, or planned issues.

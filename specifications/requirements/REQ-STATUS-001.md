@@ -54,8 +54,6 @@ Operators can distinguish active work, idle polling, quota sleep and stale obser
 
 Use a fake clock and pause a reviewer at 12:00 UTC with a 12:05 UTC provider reset.
 
-See the [PRD](../../PRD.md), [identity decision](https://github.com/efuquen/agent-orchestrator/issues/10) and [contract](../contracts/STATUS-LIVE-001.yaml).
-
 ## Interpreting status
 
 ```mermaid
@@ -74,3 +72,5 @@ stateDiagram-v2
 The quota example exercises a fresh wait. The idle example tests both sides
 of the freshness boundary. The stopped example covers a late terminal record.
 Missing or invalid observations always yield unknown, regardless of prior state.
+
+## [PRD](../../docs/PRD.md) · [identity decision](https://github.com/efuquen/agent-orchestrator/issues/10) · [contract](../contracts/STATUS-LIVE-001.yaml)

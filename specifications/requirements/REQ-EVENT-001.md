@@ -42,8 +42,6 @@ Operators can reconstruct decisions and attempted effects without exposing priva
 
 Use a synthetic scheduler and a temporary private directory. Inject a secret into a failed adapter response.
 
-See the [PRD](../../PRD.md), [identity decision](https://github.com/efuquen/agent-orchestrator/issues/10) and [contract](../contracts/EVENT-LIVE-001.yaml).
-
 ## Journal format for M2
 
 The scheduler writes `events.jsonl` and, once status is available, `status.json`
@@ -70,3 +68,5 @@ actual invocation, including retries. End the attempt on quota exhaustion
 and link the next start with `retry_of`. Carry the interrupted attempt ID
 on both wait and resume. Only a confirmed result establishes an observed
 effect. A run ending without `run_stop` has incomplete history.
+
+## [PRD](../../docs/PRD.md) · [identity decision](https://github.com/efuquen/agent-orchestrator/issues/10) · [contract](../contracts/EVENT-LIVE-001.yaml)

@@ -1,7 +1,7 @@
 # agent-orchestrator
 
-This Rust project coordinates GitHub milestones. See [PRD.md](PRD.md) for
-ownership boundaries, [ROADMAP.md](ROADMAP.md) for the current milestone and
+This Rust project coordinates GitHub milestones. See [product goals](docs/PRD.md),
+[system boundaries](docs/DESIGN.md), [ROADMAP.md](ROADMAP.md) for the current milestone and
 [CONTRIBUTING.md](CONTRIBUTING.md#checks) for the dev-plugin verification steps.
 
 - Store user outcomes in `specifications/requirements/` and behavioral

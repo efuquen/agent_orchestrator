@@ -13,7 +13,7 @@
 ## Current milestone · 2.0
 
 The [sandbox tracker](https://github.com/efuquen/agent-orchestrator/issues/7)
-starts with a redacted event journal in #22. Verify identity and role routing against
+starts with the [redacted event journal](docs/DESIGN.md#recorded-ticks) in #22. Verify identity and role routing against
 fixtures in #11, then compare a live recommendation with GitHub in #12.
 Reserve proof of actual write attribution for #19.
 
@@ -22,7 +22,7 @@ Reserve proof of actual write attribution for #19.
 the implementer and reviewer/planner identities independently of the
 maintainer. Role annotations explain comments but cannot authenticate them.
 
-| Delivery issue | Draft requirement | Draft contract |
+| Delivery issue | Requirement | Contract |
 | --- | --- | --- |
 | [#22](https://github.com/efuquen/agent-orchestrator/issues/22) Record redacted scheduler events by run | [REQ-EVENT-001](specifications/requirements/REQ-EVENT-001.md) | [EVENT-LIVE-001](specifications/contracts/EVENT-LIVE-001.yaml) |
 | [#11](https://github.com/efuquen/agent-orchestrator/issues/11) Distinguish agent activity from maintainer activity | [REQ-ACTOR-001](specifications/requirements/REQ-ACTOR-001.md) | [ACTOR-LIVE-001](specifications/contracts/ACTOR-LIVE-001.yaml) |
@@ -93,8 +93,27 @@ in #12 separately from automated checks. Reserve the full write trial for #19.
   [Tracker #6](https://github.com/efuquen/agent-orchestrator/issues/6) records verification of
   [REQ-OUTPUT-001](specifications/requirements/REQ-OUTPUT-001.md) and
   [OUTPUT-JSON-001](specifications/contracts/OUTPUT-JSON-001.yaml).
-- [2.0 adapter plan](README.md#m2--connect-adapters-in-a-sandbox)
-- [3.0 deployment plan](README.md#m3--verify-unattended-operation)
+
+## M2 · Connect adapters in a sandbox
+
+1. Add TOML configuration and a read-only `--dry-run` that reports the next
+   action for one milestone. Validate [two private GitHub Apps](docs/github-apps.md). Reject conflicting
+   labels and treat absent or pending required checks as ineligible for merge.
+2. Implement GitHub writes and worktrees. Claim issues before starting work,
+   reconcile interrupted claims on restart, and persist revision rounds in
+   GitHub. Recheck the reviewed head SHA before approval and merge.
+3. Bind Codex and agy to separate roles. Scope credentials per subprocess,
+   isolate writes, and test quota parsing, reset buffers, and fallback delays
+   against captured fixtures. Verify a quota pause preserves the existing claim.
+4. Add post-merge planning with replay protection and a two-ready-issue cap.
+   Exercise a complete issue, revision, independent approval, squash merge,
+   and planner pass in a sandbox repository.
+
+## M3 · Verify unattended operation
+
+Package the release binary with launchd and systemd examples. Run a multi-issue
+sandbox milestone with a quota pause and a restart. Verify that GitHub alone
+allows recovery without duplicate PRs, reviews, or planned issues.
 
 ## M1.6 maintainer trial
 
